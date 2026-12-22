@@ -1,0 +1,28 @@
+{
+  "n": 984,
+  "alpha": 0.05,
+  "seed": 403100076,
+  "repetitions": 20000,
+  "continuity": {
+    "hashes_equal": true,
+    "n_equal": true,
+    "means_equal": true
+  },
+  "adjacency": {
+    "rows": 62,
+    "columns": 62,
+    "has_participant_key": false,
+    "used_in_inference": false
+  },
+  "sign_rank": 461,
+  "sign_coverage": 0.9554504785947021,
+  "anova_effect": {
+    "eta_squared": 0.14192707150543102,
+    "omega_squared": 0.13917845512782023,
+    "ss_between": 16.6042580919558,
+    "ss_within": 100.38722151678407,
+    "ms_within": 0.10243594032324904
+  },
+  "moca_skew": -1.6435603051570078,
+  "mri_skew": -0.6131315318457046
+}

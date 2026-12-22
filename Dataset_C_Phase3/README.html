@@ -1,0 +1,51 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>README</title><style>@font-face {font-family:"B Nazanin";src:url("assets/fonts/B-NAZANIN.TTF") format("truetype");font-weight:400;font-style:normal;}
+@page {size:A4; margin:18mm 17mm 18mm; @bottom-center {content:counter(page);font-family:"B Nazanin","DejaVu Sans";font-size:9pt;color:#444444;}}
+    body{direction:rtl;text-align:right;font-family:"B Nazanin","DejaVu Sans",sans-serif;font-size:9.5pt;line-height:1.82;color:#111111}h1{font-size:20pt;line-height:1.65;color:#000000;margin:5mm 0 8mm}h2{font-size:13.6pt;color:#000000;line-height:1.7;margin:4mm 0}h3{font-size:11pt;color:#000000;margin:4mm 0 2mm}p{margin:2.2mm 0;text-align:justify;orphans:3;widows:3}table{width:100%;border-collapse:collapse;font-size:7.8pt;line-height:1.6;margin:3mm 0;table-layout:auto}th{background:#eeeeee;color:#000000;font-weight:bold}td,th{padding:1.25mm 1.1mm;border-bottom:0.25mm solid #cccccc;vertical-align:top;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}img{display:block;max-width:100%;width:100%;height:auto;margin:3mm auto}em{font-size:9pt;color:#444444}code{direction:ltr;unicode-bidi:embed;font-family:"B Nazanin","DejaVu Sans Mono";font-size:8pt;overflow-wrap:anywhere}a{direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere;color:#111111}.pagebreak{break-before:page}h2,h3{break-after:avoid}li{margin:1mm 0;break-inside:avoid}
+.math-inline{direction:ltr;unicode-bidi:isolate;font-family:"DejaVu Sans",sans-serif;font-size:.92em;white-space:nowrap}
+.equation{direction:ltr;unicode-bidi:embed;text-align:center;font-family:"DejaVu Sans",sans-serif;font-size:8.6pt;line-height:1.9;padding:2mm 1mm;margin:2mm 0;break-inside:avoid}
+figure{margin:3mm 0;break-inside:avoid}
+figcaption{font-size:9pt;color:#444444;text-align:right}
+@counter-style fa-pages{system:numeric;symbols:'۰' '۱' '۲' '۳' '۴' '۵' '۶' '۷' '۸' '۹';}
+@page{@bottom-center{content:counter(page, fa-pages)}}
+@media screen{body{max-width:1000px;margin:28px auto;padding:0 22px;font-size:18px}table{font-size:15px}.pagebreak{margin-top:30px;border-top:1px solid #ccc}.equation{font-size:14px;overflow-x:auto}}
+</style><body><h1>فاز سوم پروژهٔ آمار — NACC UDS + MRI</h1>
+<p>آرام بقائی راد | شمارهٔ دانشجویی ۴۰۳۱۰۰۰۷۶</p>
+<table>
+<thead>
+<tr>
+<th>بخش</th>
+<th>فایل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>گزارش</td>
+<td><a href="reports/phase3.pdf">PDF</a> · <a href="reports/phase3.html">HTML</a> · <a href="reports/phase3.md">منبع قابل ویرایش</a></td>
+</tr>
+<tr>
+<td>نوتبوک اجراشده</td>
+<td><a href="notebooks/phase3.ipynb">Jupyter</a> · <a href="notebooks/phase3.html">HTML</a></td>
+</tr>
+<tr>
+<td>الزامات</td>
+<td><a href="docs/PHASE3_REQUIREMENT_COVERAGE.md">نگاشت تکلیف‌ها</a></td>
+</tr>
+<tr>
+<td>مرور دفاع</td>
+<td><a href="docs/PHASE3_STUDY_GUIDE.md">پرسش‌های روش‌شناختی</a></td>
+</tr>
+<tr>
+<td>داده‌ها</td>
+<td><a href="data/README.md">راهنمای ورودی</a></td>
+</tr>
+</tbody>
+</table>
+<h2>اجرا و ارزیابی</h2>
+<p>Python 3.11 یا بالاتر، Pango و FriBidi لازم‌اند. نام بسته‌های رایج لینوکس برای وابستگی‌های سیستمی libpango-1.0-0، libpangoft2-1.0-0، libfribidi0 و fonts-dejavu-core هستند. پوشهٔ data/raw را از چهار ورودی مندرج در راهنمای داده کامل کنید.</p>
+<pre><code>python -m pip install -r requirements.txt
+python src/phase3_analysis.py --data-dir data/raw --execute-notebook
+python src/phase3_validate.py --data-dir data/raw
+</code></pre>
+<p>با آرگومان --out-dir می‌توان خروجی عددی، شکل‌ها و گزارش را در مسیر دیگری ساخت. --skip-pdf فقط چاپ PDF را رد می‌کند. برای اجرای دستی نوتبوک از ریشهٔ بسته یا پوشهٔ notebooks شروع کنید. متغیر محیطی NACC_DATA_DIR مسیر دلخواه داده را تعیین می‌کند.</p>
+<h2>تحویل</h2>
+<p>گزارش PDF در reports/phase3.pdf و ZIP شامل کد، نوتبوک، جدول‌ها، شکل‌ها و مستندات است. بستهٔ Git محلی docs/phase3_git.bundle بر تاریخچهٔ موجود در بستهٔ فاز دوم بنا شده و برچسب phase-3 دارد. در مخزن واقعی درس، فایل‌های فاز را با حفظ تاریخچهٔ موجود ثبت کنید و برچسب phase-3 را روی همان ثبت منتشر کنید. ZIP در CW جداگانه تحویل می‌شود. انتشار GitHub یا ارسال CW در این جلسه انجام نشده است. فایل‌های تولیدشده برای بازبینی و آمادگی دفاع‌اند. انجام فردی و توضیح انتخاب‌ها و کد طبق دستورالعمل درس بر عهدهٔ دانشجو است.</p></body></html>
